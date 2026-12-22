@@ -7,7 +7,6 @@ import jakarta.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.CacheManager;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,18 +18,21 @@ import pl.piomin.services.datagrid.person.model.Person;
 @RestController
 public class PersonController {
 
-    protected Logger logger = LoggerFactory.getLogger(PersonController.class.getName());
+    private static final Logger logger = LoggerFactory.getLogger(PersonController.class);
 
-    @Autowired
-    PersonRepository repository;
-    @Autowired
-    CacheManager manager;
+    private final PersonRepository repository;
+    private final CacheManager manager;
+
+    PersonController(PersonRepository repository, CacheManager manager) {
+        this.repository = repository;
+        this.manager = manager;
+    }
 
     @PostConstruct
     public void init() {
         try {
-            logger.info("Cache manager: " + manager);
-            logger.info("Cache manager names: " + manager.getCacheNames());
+            logger.info("Cache manager: {}", manager);
+            logger.info("Cache manager names: {}", manager.getCacheNames());
         } catch (HazelcastClientOfflineException e) {
             logger.error("No Hazelcast connection", e);
         }
@@ -48,6 +50,6 @@ public class PersonController {
 
     @GetMapping("/persons")
     public List<Person> findAll() {
-        return (List<Person>) repository.findAll();
+        return repository.findAll();
     }
 }
