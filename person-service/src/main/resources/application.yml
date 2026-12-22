@@ -23,7 +23,7 @@ spring:
 management:
   endpoint:
     caches:
-      enabled: false
+      access: none
 #management.endpoints.web.exposure.include: 'health'
 #management.endpoint.health:
 #  show-details: always

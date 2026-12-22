@@ -18,7 +18,7 @@ public class EmployeeSerializer implements StreamSerializer<Employee> {
     public void write(ObjectDataOutput out, Employee employee) throws IOException {
         out.writeInt(employee.getId());
         out.writeInt(employee.getPersonId());
-        out.writeUTF(employee.getCompany());
+        out.writeString(employee.getCompany());
     }
 
     @Override
@@ -26,12 +26,8 @@ public class EmployeeSerializer implements StreamSerializer<Employee> {
         Employee e = new Employee();
         e.setId(in.readInt());
         e.setPersonId(in.readInt());
-        e.setCompany(in.readUTF());
+        e.setCompany(in.readString());
         return e;
-    }
-
-    @Override
-    public void destroy() {
     }
 
 }
